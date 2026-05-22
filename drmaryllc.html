@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Mary Filice — Live Your Truth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:    #253B30;
+    --forest-lt: #2D4A3E;
+    --sage:      #7A9E89;
+    --sage-lt:   #A8C4B0;
+    --cream:     #F8F3EA;
+    --warm-wh:   #FDFAF5;
+    --rose:      #C07A68;
+    --rose-lt:   #D9A598;
+    --gold:      #B8864A;
+    --gold-lt:   #D4A96A;
+    --muted:     #7A6E63;
+    --ink:       #1C2820;
+    --border:    #E5DDD2;
+    --border-dk: rgba(37,59,48,0.12);
+
+    --ff-display: 'Montserrat', sans-serif;
+    --ff-body:    'Montserrat', sans-serif;
+    --ff-serif:   'Montserrat', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--warm-wh);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .ann-bar {
+    background: var(--forest);
+    color: var(--sage-lt);
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+  }
+  .ann-bar a { color: var(--gold-lt); text-decoration: none; border-bottom: 1px solid rgba(212,169,106,0.4); }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--warm-wh);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 200;
+    box-shadow: 0 1px 24px rgba(28,40,32,0.06);
+  }
+  .nav-inner {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; gap: 11px; }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .nav-logo-mark svg { width: 22px; height: 22px; }
+  .nav-logo-name {
+    display: flex; flex-direction: column;
+    line-height: 1.1;
+  }
+  .logo-dr {
+    font-family: var(--ff-body);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage);
+  }
+  .logo-mary {
+    font-family: var(--ff-display);
+    font-size: 20px; font-weight: 600;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex; align-items: center;
+    gap: 6px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px; border-radius: 3px;
+    transition: all 0.18s;
+  }
+  .nav-links a:hover { color: var(--forest); background: rgba(37,59,48,0.06); }
+  .nav-links .active { color: var(--forest); }
+
+  .nav-cta {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; text-decoration: none; border-radius: 3px; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-outline { color: var(--forest); border: 1.5px solid var(--forest); padding: 9px 20px; background: transparent; }
+  .btn-outline:hover { background: var(--forest); color: var(--cream); }
+  .btn-primary { background: var(--forest); color: var(--cream); padding: 9px 22px; }
+  .btn-primary:hover { background: var(--forest-lt); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,59,48,0.2); }
+  .btn-rose { background: var(--rose); color: white; padding: 12px 28px; font-size: 14px; }
+  .btn-rose:hover { background: #B06A58; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(192,122,104,0.3); }
+  .btn-gold { background: var(--gold); color: white; padding: 12px 28px; font-size: 14px; }
+  .btn-gold:hover { background: #A07438; transform: translateY(-1px); }
+  .btn-ghost-light { color: rgba(255,255,255,0.85); border: 1.5px solid rgba(255,255,255,0.3); padding: 11px 24px; background: transparent; }
+  .btn-ghost-light:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.6); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    background: var(--forest);
+    padding: 80px 72px 80px 80px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,158,137,0.12) 0%, transparent 70%);
+    top: -100px; left: -100px;
+    pointer-events: none;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,134,74,0.08) 0%, transparent 70%);
+    bottom: -80px; right: -60px;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+  .eyebrow-text {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-title {
+    font-family: var(--ff-display);
+    font-size: clamp(48px, 4.5vw, 72px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-lt);
+    font-weight: 400;
+  }
+  .hero-lead {
+    font-family: var(--ff-serif);
+    font-size: 18px;
+    line-height: 1.75;
+    color: rgba(248,243,234,0.72);
+    max-width: 440px;
+    margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-quote-block {
+    margin-top: 56px;
+    padding: 28px 32px;
+    border-left: 3px solid var(--gold);
+    background: rgba(255,255,255,0.04);
+    border-radius: 0 4px 4px 0;
+    position: relative; z-index: 2;
+  }
+  .hero-quote {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--sage-lt);
+    font-weight: 300;
+  }
+  .hero-quote-attr {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    position: relative;
+    display: flex; align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-photo-wrapper {
+    width: 100%; height: 100%;
+    display: flex; align-items: flex-end;
+    justify-content: center;
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #E8E0D4 0%, #D4C9B8 60%, #C4B8A4 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-photo-placeholder::before {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    top: -60px; right: -60px;
+  }
+  .photo-silhouette {
+    font-size: 140px;
+    opacity: 0.15;
+    line-height: 1;
+  }
+  .hero-credential-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(37,59,48,0.92);
+    backdrop-filter: blur(8px);
+    padding: 20px 32px;
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .credential-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sage-lt);
+  }
+  .credential-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .hero-floating-card {
+    position: absolute;
+    top: 40px; left: -20px;
+    background: white;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 12px 40px rgba(28,40,32,0.15);
+    width: 200px;
+    border-left: 4px solid var(--rose);
+  }
+  .fc-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rose); margin-bottom: 5px; }
+  .fc-text { font-family: var(--ff-display); font-size: 15px; font-weight: 600; color: var(--forest); line-height: 1.3; }
+
+  /* ─── DISCIPLINES RIBBON ─── */
+  .disciplines-ribbon {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0;
+    overflow: hidden;
+  }
+  .disciplines-track {
+    display: flex; align-items: center;
+    gap: 0;
+    animation: scroll-left 28s linear infinite;
+    white-space: nowrap;
+  }
+  .disc-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0 32px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .disc-icon { font-size: 16px; }
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION TYPOGRAPHY ─── */
+  .section-eyebrow {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(34px, 3.5vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .section-title em { font-style: italic; font-weight: 400; }
+  .section-lead {
+    font-family: var(--ff-serif);
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 580px;
+    margin-top: 16px;
+  }
+  .text-forest { color: var(--forest); }
+  .text-rose { color: var(--rose); }
+  .text-gold { color: var(--gold); }
+
+  /* ─── BELIEFS SECTION ─── */
+  .beliefs {
+    padding: 100px 0;
+    background: var(--warm-wh);
+    position: relative;
+  }
+  .beliefs-header { text-align: center; margin-bottom: 72px; }
+  .beliefs-header .section-lead { margin: 16px auto 0; }
+
+  .beliefs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .belief-card {
+    background: var(--warm-wh);
+    padding: 36px 32px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .belief-card:hover { background: var(--cream); }
+  .belief-num {
+    font-family: var(--ff-display);
+    font-size: 52px;
+    font-weight: 600;
+    color: rgba(37,59,48,0.08);
+    line-height: 1;
+    margin-bottom: 14px;
+    letter-spacing: -0.04em;
+  }
+  .belief-title {
+    font-family: var(--ff-display);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--forest);
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .belief-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .belief-card.accent {
+    background: var(--forest);
+  }
+  .belief-card.accent .belief-num { color: rgba(255,255,255,0.07); }
+  .belief-card.accent .belief-title { color: var(--cream); }
+  .belief-card.accent .belief-desc { color: rgba(248,243,234,0.6); }
+  .belief-card.accent:hover { background: var(--forest-lt); }
+
+  /* ─── MOT SECTION ─── */
+  .mot {
+    padding: 100px 0;
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .mot::before {
+    content: 'MOT';
+    position: absolute;
+    font-family: var(--ff-display);
+    font-size: 260px;
+    font-weight: 700;
+    color: rgba(37,59,48,0.04);
+    right: -30px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .mot-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative; z-index: 2;
+  }
+  .mot-steps {
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mot-step {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mot-step:first-child { padding-top: 0; }
+  .mot-step-num {
+    font-family: var(--ff-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rose);
+    letter-spacing: 0.05em;
+    min-width: 24px;
+    padding-top: 2px;
+  }
+  .mot-step-content {}
+  .mot-step-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .mot-step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .mot-right {}
+  .mot-card-stack { position: relative; }
+  .mot-card {
+    background: var(--forest);
+    border-radius: 12px;
+    padding: 40px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .mot-card::before {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,134,74,0.15) 0%, transparent 70%);
+    top: -40px; right: -40px;
+  }
+  .mot-card-eyebrow {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 16px;
+  }
+  .mot-card-title {
+    font-family: var(--ff-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .mot-card-title em { font-style: italic; color: var(--gold-lt); }
+  .mot-card-body {
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(248,243,234,0.7);
+    margin-bottom: 28px;
+  }
+  .mot-pillars {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 28px;
+  }
+  .pillar-tag {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em;
+    background: rgba(255,255,255,0.08);
+    color: var(--sage-lt);
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .mot-shadow-card {
+    position: absolute;
+    bottom: -10px; left: 14px; right: -14px;
+    height: 60px;
+    background: rgba(37,59,48,0.35);
+    border-radius: 12px;
+    z-index: 1;
+  }
+
+  /* ─── PROGRAMS SECTION ─── */
+  .programs {
+    padding: 100px 0;
+    background: var(--warm-wh);
+  }
+  .programs-header { margin-bottom: 56px; }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .prog-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--warm-wh);
+    text-decoration: none;
+    display: flex; flex-direction: column;
+  }
+  .prog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(28,40,32,0.1);
+  }
+  .prog-card-header {
+    padding: 32px 32px 0;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 16px;
+  }
+  .prog-card-icon {
+    width: 52px; height: 52px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .pi-forest { background: rgba(37,59,48,0.08); }
+  .pi-rose   { background: rgba(192,122,104,0.1); }
+  .pi-gold   { background: rgba(184,134,74,0.1); }
+  .pi-sage   { background: rgba(122,158,137,0.12); }
+  .prog-abbr {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+    padding: 4px 10px;
+    background: var(--cream);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .prog-card-body { padding: 20px 32px 28px; flex: 1; }
+  .prog-card-title {
+    font-family: var(--ff-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .prog-card-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .prog-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .prog-tag {
+    font-size: 11px; font-weight: 500;
+    color: var(--forest);
+    background: rgba(37,59,48,0.07);
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .prog-card-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .prog-link {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--forest);
+    display: flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .prog-card:hover .prog-link { gap: 10px; }
+  .prog-badge {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .pb-forest { background: rgba(37,59,48,0.09); color: var(--forest); }
+  .pb-rose   { background: rgba(192,122,104,0.12); color: var(--rose); }
+  .pb-gold   { background: rgba(184,134,74,0.12); color: var(--gold); }
+  .pb-sage   { background: rgba(122,158,137,0.14); color: #5A8A6A; }
+
+  /* ─── ABOUT SECTION ─── */
+  .about {
+    padding: 100px 0;
+    background: var(--cream);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-photo-area {
+    position: relative;
+  }
+  .about-photo-frame {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #D4CCC0 0%, #C4B8A8 50%, #B4A898 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(37,59,48,0.4) 100%);
+  }
+  .about-photo-inner {
+    font-size: 160px;
+    opacity: 0.12;
+    line-height: 1;
+    margin-top: 40px;
+  }
+  .about-name-plate {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    padding: 16px 20px;
+    border-radius: 8px;
+    z-index: 2;
+  }
+  .anp-name {
+    font-family: var(--ff-display);
+    font-size: 18px; font-weight: 600;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .anp-title {
+    font-size: 12px; color: var(--muted);
+    line-height: 1.4;
+  }
+  .about-accent-card {
+    position: absolute;
+    top: -20px; right: -24px;
+    background: var(--forest);
+    border-radius: 10px;
+    padding: 22px 24px;
+    width: 170px;
+    box-shadow: 0 16px 40px rgba(28,40,32,0.2);
+  }
+  .aac-num {
+    font-family: var(--ff-display);
+    font-size: 40px; font-weight: 700;
+    color: var(--gold-lt);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .aac-label {
+    font-size: 11px; color: rgba(248,243,234,0.6);
+    letter-spacing: 0.06em; line-height: 1.4;
+  }
+  .about-right {}
+  .about-story {
+    font-family: var(--ff-serif);
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .about-story.featured {
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .about-highlight {
+    background: var(--warm-wh);
+    border-left: 4px solid var(--rose);
+    border-radius: 0 6px 6px 0;
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .ah-quote {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.55;
+  }
+  .about-credentials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .cred-item {
+    background: var(--warm-wh);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 11px;
+  }
+  .cred-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--rose);
+    flex-shrink: 0; margin-top: 5px;
+  }
+  .cred-text { font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+  /* ─── TAPP SECTION ─── */
+  .tapp {
+    padding: 100px 0;
+    background: var(--forest);
+    position: relative; overflow: hidden;
+  }
+  .tapp::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,158,137,0.1) 0%, transparent 70%);
+    top: -150px; right: -100px;
+    pointer-events: none;
+  }
+  .tapp-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative; z-index: 2;
+  }
+  .tapp-left {}
+  .tapp .section-eyebrow { color: var(--sage-lt); }
+  .tapp .section-title { color: var(--cream); }
+  .tapp .section-lead { color: rgba(248,243,234,0.65); }
+  .tapp-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .tapp-pillar {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 20px;
+    transition: background 0.2s;
+  }
+  .tapp-pillar:hover { background: rgba(255,255,255,0.09); }
+  .tp-icon { font-size: 24px; margin-bottom: 10px; }
+  .tp-title {
+    font-weight: 700; font-size: 14px;
+    color: var(--cream); margin-bottom: 4px;
+  }
+  .tp-desc { font-size: 12.5px; color: rgba(248,243,234,0.55); line-height: 1.5; }
+  .tapp-right {}
+  .tapp-vision-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 40px;
+  }
+  .tv-eyebrow {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-lt); margin-bottom: 16px;
+  }
+  .tv-title {
+    font-family: var(--ff-display);
+    font-size: 26px; font-weight: 600;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .tv-title em { font-style: italic; color: var(--sage-lt); }
+  .tv-body {
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(248,243,234,0.65);
+    margin-bottom: 28px;
+  }
+  .tv-founders {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+  }
+  .tvf-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(248,243,234,0.35);
+    margin-bottom: 12px;
+  }
+  .tvf-names {
+    font-size: 13px;
+    color: rgba(248,243,234,0.65);
+    line-height: 1.6;
+  }
+  .tvf-names strong { color: var(--sage-lt); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    padding: 100px 0;
+    background: var(--warm-wh);
+  }
+  .testimonials-header { text-align: center; margin-bottom: 60px; }
+  .testimonials-header .section-lead { margin: 14px auto 0; }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .test-card {
+    background: var(--warm-wh);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px;
+    position: relative;
+    display: flex; flex-direction: column;
+    transition: box-shadow 0.2s;
+  }
+  .test-card:hover { box-shadow: 0 10px 36px rgba(28,40,32,0.08); }
+  .test-card.featured-test {
+    background: var(--forest);
+    border-color: var(--forest);
+  }
+  .test-quote-mark {
+    font-family: var(--ff-display);
+    font-size: 72px;
+    line-height: 0.6;
+    color: var(--sage-lt);
+    opacity: 0.25;
+    position: absolute;
+    top: 28px; left: 30px;
+  }
+  .test-card.featured-test .test-quote-mark { color: var(--gold-lt); opacity: 0.3; }
+  .test-body {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-top: 20px;
+    flex: 1;
+  }
+  .test-card.featured-test .test-body { color: rgba(248,243,234,0.75); }
+  .test-footer {
+    display: flex; align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .test-card.featured-test .test-footer { border-top-color: rgba(255,255,255,0.1); }
+  .test-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .test-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .test-card.featured-test .test-name { color: var(--cream); }
+  .test-role { font-size: 12px; color: var(--muted); }
+  .test-card.featured-test .test-role { color: rgba(248,243,234,0.5); }
+  .test-stars { margin-left: auto; color: var(--gold); font-size: 13px; }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    padding: 100px 0;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+  .newsletter-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .nl-right {}
+  .nl-box {
+    background: var(--warm-wh);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 24px rgba(28,40,32,0.06);
+  }
+  .nl-box-title {
+    font-family: var(--ff-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .nl-box-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .nl-form { display: flex; flex-direction: column; gap: 12px; }
+  .nl-input {
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 16px;
+    font-family: var(--ff-body);
+    font-size: 14px; color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .nl-input::placeholder { color: var(--muted); opacity: 0.6; }
+  .nl-input:focus { border-color: var(--forest); }
+  .nl-privacy {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .nl-left {}
+  .nl-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(37,59,48,0.07);
+    border: 1px solid rgba(37,59,48,0.12);
+    color: var(--forest);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .nl-promises {
+    margin-top: 32px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .nl-promise {
+    display: flex; gap: 13px; align-items: flex-start;
+  }
+  .nlp-icon {
+    width: 32px; height: 32px;
+    background: rgba(37,59,48,0.07);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .nlp-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .nlp-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 60px 0 0;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer-brand {}
+  .footer-logo-text {
+    font-family: var(--ff-display);
+    font-size: 26px; font-weight: 600;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .footer-logo-text span { color: var(--sage); }
+  .footer-tagline {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(248,243,234,0.45);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .footer-socials { display: flex; gap: 8px; }
+  .social-btn {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(248,243,234,0.5);
+    font-size: 12px; font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--sage); color: var(--sage); }
+  .footer-col-title {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(248,243,234,0.3);
+    margin-bottom: 18px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 13.5px;
+    color: rgba(248,243,234,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    padding: 20px 0;
+    display: flex;
+    align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-size: 12px; color: rgba(248,243,234,0.22); }
+  .footer-made { font-size: 12px; color: rgba(248,243,234,0.22); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── ICON SVGs ─── */
+  .ic { display:inline-block; vertical-align:middle; flex-shrink:0; }
+  .ic svg { display:block; }
+  .disc-icon .ic svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .tp-icon .ic svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .nlp-icon .ic svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .prog-card-icon .ic svg { width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Montserrat tightening for display sizes */
+  .hero-title { letter-spacing: -0.02em !important; }
+  .section-title { letter-spacing: -0.025em !important; }
+  .mot-card-title { letter-spacing: -0.02em !important; }
+  .tv-title { letter-spacing: -0.02em !important; }
+  .belief-num { letter-spacing: -0.02em !important; }
+
+  .arrow-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .arrow-link:hover { gap: 11px; }
+  .arrow-link.forest { color: var(--forest); }
+  .arrow-link.light  { color: var(--sage-lt); }
+  .arrow-link.rose   { color: var(--rose); }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">
+  Free Webinar: The Method of Transformation® — <a href="#">Register for June 4th →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#B8864A" stroke-width="1.5"/>
+            <path d="M12 3 L19.5 18 L4.5 18 Z" fill="none" stroke="#7A9E89" stroke-width="1.2"/>
+            <circle cx="12" cy="12" r="2.5" fill="#B8864A"/>
+          </svg>
+        </div>
+        <div class="nav-logo-name">
+          <span class="logo-dr">Dr.</span>
+          <span class="logo-mary">Mary Filice</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">MOT® Program</a></li>
+        <li><a href="#">ECG</a></li>
+        <li><a href="#">TAPP</a></li>
+        <li><a href="#">WAW</a></li>
+        <li><a href="#">Podcasts</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#" class="btn btn-outline">Book a Call</a>
+        <a href="#" class="btn btn-primary">Join the Community</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Transformational Coaching & Education</span>
+    </div>
+
+    <h1 class="hero-title">
+      To Live Your<br>
+      <em>Truth</em> Is to<br>
+      Remember Who<br>
+      You Are.
+    </h1>
+
+    <p class="hero-lead">
+      A multidimensional journey home to yourself — weaving Enneagram wisdom, interpersonal neurobiology, compassionate inquiry, and deep spiritual insight.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn btn-rose">Explore the MOT® Program</a>
+      <a href="#" class="btn btn-ghost-light">Discover My Work</a>
+    </div>
+
+    <div class="hero-quote-block">
+      <p class="hero-quote">"We can only attune to others to the degree that we are attuned to ourselves."</p>
+      <div class="hero-quote-attr">— Dr. Mary Filice, PhD</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-placeholder">
+      <div class="photo-silhouette">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="200" height="200" style="opacity:0.13;display:block;margin:auto;">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#253B30" stroke-width="1.5"/>
+          <polygon points="100,12 160,148 25,57 175,57 40,148" fill="none" stroke="#253B30" stroke-width="1.5"/>
+          <circle cx="100" cy="12" r="5" fill="#253B30"/>
+          <circle cx="160" cy="148" r="5" fill="#253B30"/>
+          <circle cx="25" cy="57" r="5" fill="#253B30"/>
+          <circle cx="175" cy="57" r="5" fill="#253B30"/>
+          <circle cx="40" cy="148" r="5" fill="#253B30"/>
+        </svg>
+      </div>
+      <div class="hero-credential-bar">
+        <div class="credential-pill"><div class="credential-dot"></div>PhD Theology</div>
+        <div class="credential-pill"><div class="credential-dot"></div>Enneagram Master Coach</div>
+        <div class="credential-pill"><div class="credential-dot"></div>Deep Coaching Certified</div>
+        <div class="credential-pill"><div class="credential-dot"></div>Compassionate Inquiry</div>
+      </div>
+    </div>
+    <div class="hero-floating-card">
+      <div class="fc-label">New Program</div>
+      <div class="fc-text">The Unwritten Chapter — Women in Transition</div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES RIBBON -->
+<div class="disciplines-ribbon">
+  <div class="disciplines-track" id="disc-track">
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span></span>Philosophy</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="4" y1="8" x2="20" y2="8"/><circle cx="12" cy="17" r="3"/></svg></span></span>Theology &amp; Human Development</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3"/></svg></span></span>Enneagram Work</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></span></span>Trauma-Informed Healing</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="5" cy="14" r="2"/><circle cx="19" cy="14" r="2"/><circle cx="12" cy="12" r="2"/><line x1="11" y1="7.5" x2="10.2" y2="10"/><line x1="13" y1="7.5" x2="13.8" y2="10"/><line x1="6.8" y1="13" x2="10" y2="12.4"/><line x1="17.2" y1="13" x2="14" y2="12.4"/></svg></span></span>Interpersonal Neurobiology</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></span>Compassionate Inquiry</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></span>Transformational Coaching</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12m0 0C8 12 5 9 5 5V3h14v2c0 4-3 7-7 7z"/></svg></span></span>Human Development</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span></span>Philosophy</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><line x1="4" y1="8" x2="20" y2="8"/><circle cx="12" cy="17" r="3"/></svg></span></span>Theology &amp; Human Development</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3"/></svg></span></span>Enneagram Work</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></span></span>Trauma-Informed Healing</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="5" cy="14" r="2"/><circle cx="19" cy="14" r="2"/><circle cx="12" cy="12" r="2"/><line x1="11" y1="7.5" x2="10.2" y2="10"/><line x1="13" y1="7.5" x2="13.8" y2="10"/><line x1="6.8" y1="13" x2="10" y2="12.4"/><line x1="17.2" y1="13" x2="14" y2="12.4"/></svg></span></span>Interpersonal Neurobiology</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></span>Compassionate Inquiry</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></span>Transformational Coaching</div>
+    <div class="disc-item"><span class="disc-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12m0 0C8 12 5 9 5 5V3h14v2c0 4-3 7-7 7z"/></svg></span></span>Human Development</div>
+  </div>
+</div>
+
+<!-- CORE BELIEFS -->
+<section class="beliefs">
+  <div class="container">
+    <div class="beliefs-header">
+      <div class="section-eyebrow text-forest">The Foundation of My Work</div>
+      <h2 class="section-title">Beliefs That <em>Guide</em><br>Everything I Do</h2>
+      <p class="section-lead">These aren't just ideas — they're the living principles that shape every conversation, every program, every moment of this work.</p>
+    </div>
+
+    <div class="beliefs-grid">
+      <div class="belief-card reveal">
+        <div class="belief-num">01</div>
+        <div class="belief-title">The Interconnectedness of All Things</div>
+        <div class="belief-desc">We are not isolated selves moving through a disconnected world. Every relationship, every encounter is part of a larger, purposeful whole.</div>
+      </div>
+      <div class="belief-card reveal">
+        <div class="belief-num">02</div>
+        <div class="belief-title">Attunement & Authentic Connection</div>
+        <div class="belief-desc">True healing begins where genuine presence meets genuine presence. Attunement — to ourselves and to each other — is both the path and the destination.</div>
+      </div>
+      <div class="belief-card accent reveal">
+        <div class="belief-num">03</div>
+        <div class="belief-title">Healing Through Relationship & Community</div>
+        <div class="belief-desc">We were not made to heal in isolation. Development, recovery, and transformation happen in the context of safe, loving, and honest community.</div>
+      </div>
+      <div class="belief-card reveal">
+        <div class="belief-num">04</div>
+        <div class="belief-title">The Illusion of the Isolated Self</div>
+        <div class="belief-desc">The idea of the self as separate is the source of enormous suffering. Our true nature is inherently relational — formed in relationship and fulfilled in connection.</div>
+      </div>
+      <div class="belief-card reveal">
+        <div class="belief-num">05</div>
+        <div class="belief-title">Belonging as Essential Development</div>
+        <div class="belief-desc">Belonging is not a luxury — it is a biological necessity. Children and adults alike require the felt sense of belonging to grow into their fullest selves.</div>
+      </div>
+      <div class="belief-card reveal">
+        <div class="belief-num">06</div>
+        <div class="belief-title">Self-Awareness as the Path to Transformation</div>
+        <div class="belief-desc">We cannot change what we cannot see. The journey inward is the foundation of every meaningful outward change — in ourselves, our families, and our world.</div>
+      </div>
+      <div class="belief-card reveal">
+        <div class="belief-num">07</div>
+        <div class="belief-title">Diversity Within Unity</div>
+        <div class="belief-desc">The Enneagram reveals what is universal within what is unique. Our differences are the very means through which we become more whole, individually and collectively.</div>
+      </div>
+      <div class="belief-card reveal">
+        <div class="belief-num">08</div>
+        <div class="belief-title">Living in Alignment with True Nature</div>
+        <div class="belief-desc">Each person carries a unique purpose — a genuine self beneath the adaptive patterns and protective masks. To live this truth is the fullest expression of a life well-lived.</div>
+      </div>
+      <div class="belief-card accent reveal">
+        <div class="belief-num">09</div>
+        <div class="belief-title">Family as the Heart of the Mission</div>
+        <div class="belief-desc">Mothers, children, and healthy human development are the long horizon of this work. When families are healed, communities are healed. When communities are healed, the world begins to shift.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOT PROGRAM -->
+<section class="mot">
+  <div class="container">
+    <div class="mot-inner">
+      <div class="mot-left">
+        <div class="section-eyebrow text-rose">Signature Program</div>
+        <h2 class="section-title">Method of<br><em>Transformation</em>®</h2>
+        <p class="section-lead">An 8-session, highly personalized journey of self-discovery and alignment — designed to guide you back to who you were always meant to be.</p>
+
+        <div class="mot-steps">
+          <div class="mot-step reveal">
+            <div class="mot-step-num">01</div>
+            <div class="mot-step-content">
+              <div class="mot-step-title">Compassionate Inquiry of Your Story</div>
+              <div class="mot-step-desc">Your journey begins with a compassionate, unhurried exploration of your story through the lens of your Enneagram type — held with warmth, wisdom, and deep respect.</div>
+            </div>
+          </div>
+          <div class="mot-step reveal">
+            <div class="mot-step-num">02</div>
+            <div class="mot-step-content">
+              <div class="mot-step-title">Uncover the Patterns That Bind You</div>
+              <div class="mot-step-desc">Drawing from Gabor Maté's trauma research and Daniel Siegel's Interpersonal Neurobiology, we illuminate the adaptive patterns shaping your life beneath conscious awareness.</div>
+            </div>
+          </div>
+          <div class="mot-step reveal">
+            <div class="mot-step-num">03</div>
+            <div class="mot-step-content">
+              <div class="mot-step-title">Design Your Life Map & Purpose</div>
+              <div class="mot-step-desc">Your journey ends not with a type, but with your purpose — your relation to the overarching story of creation and your unique, irreplaceable place within it.</div>
+            </div>
+          </div>
+          <div class="mot-step reveal">
+            <div class="mot-step-num">04</div>
+            <div class="mot-step-content">
+              <div class="mot-step-title">Walk Forward in Authenticity & Joy</div>
+              <div class="mot-step-desc">Leave with a clear map, renewed courage, and the lived experience of what it means to move through the world as your genuine self.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px; display: flex; gap: 12px;">
+          <a href="#" class="btn btn-rose">Explore MOT® →</a>
+          <a href="#" class="btn btn-outline" style="color:var(--forest);border-color:var(--forest);">Certification Program</a>
+        </div>
+      </div>
+
+      <div class="mot-right reveal">
+        <div class="mot-card-stack">
+          <div class="mot-card">
+            <div class="mot-card-eyebrow">Method of Transformation®</div>
+            <div class="mot-card-title">This Is More Than<br><em>Coaching</em>.</div>
+            <div class="mot-card-body">
+              The MOT® is a multidimensional approach to self-discovery that draws from psychological, philosophical, and spiritual wisdom — gently guiding you to strip away the masks that have kept you from living your authentic Truth.
+              <br><br>
+              By connecting with the divine seed within, you discover not just who you are, but why you are — and what your one precious life is for.
+            </div>
+            <div class="mot-pillars">
+              <span class="pillar-tag">Enneagram Profiling</span>
+              <span class="pillar-tag">Compassionate Inquiry</span>
+              <span class="pillar-tag">Interpersonal Neurobiology</span>
+              <span class="pillar-tag">Trauma-Informed</span>
+              <span class="pillar-tag">Philosophy & Theology</span>
+              <span class="pillar-tag">Deep Coaching</span>
+            </div>
+            <a href="#" class="btn btn-ghost-light" style="align-self:flex-start;">Begin Your Journey →</a>
+          </div>
+          <div class="mot-shadow-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS GRID -->
+<section class="programs">
+  <div class="container">
+    <div class="programs-header">
+      <div class="section-eyebrow text-forest">Four Pillars of the Work</div>
+      <h2 class="section-title">Where This Work<br>Comes <em>Alive</em></h2>
+    </div>
+
+    <div class="programs-grid">
+      <!-- ECG -->
+      <div class="prog-card reveal">
+        <div class="prog-card-header">
+          <div class="prog-card-icon pi-forest"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+          <span class="prog-abbr">ECG</span>
+        </div>
+        <div class="prog-card-body">
+          <div class="prog-card-title">Enneagram Collaborative Global</div>
+          <div class="prog-card-desc">A global professional community elevating the effectiveness of Enneagram practitioners worldwide. Monthly sessions, SME groups, peer circles, and collaborative events — all rooted in the belief that wisdom grows in community.</div>
+          <div class="prog-tags">
+            <span class="prog-tag">SME Groups</span>
+            <span class="prog-tag">Peer Circles</span>
+            <span class="prog-tag">Monthly Events</span>
+            <span class="prog-tag">Practitioners</span>
+          </div>
+        </div>
+        <div class="prog-card-footer">
+          <a href="#" class="prog-link">Explore ECG →</a>
+          <span class="prog-badge pb-forest">Community</span>
+        </div>
+      </div>
+
+      <!-- TAPP -->
+      <div class="prog-card reveal">
+        <div class="prog-card-header">
+          <div class="prog-card-icon pi-rose"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12m0 0C8 12 5 9 5 5V3h14v2c0 4-3 7-7 7z"/></svg></span></div>
+          <span class="prog-abbr">TAPP</span>
+        </div>
+        <div class="prog-card-body">
+          <div class="prog-card-title">The Attuned Parent Project</div>
+          <div class="prog-card-desc">A groundbreaking initiative reshaping the future for families one at a time. Parenting to heal the world — from the inside out. Grounded in self-awareness, attunement, and interpersonal neurobiology.</div>
+          <div class="prog-tags">
+            <span class="prog-tag">Parenting</span>
+            <span class="prog-tag">Attunement</span>
+            <span class="prog-tag">Neurobiology</span>
+            <span class="prog-tag">Family</span>
+          </div>
+        </div>
+        <div class="prog-card-footer">
+          <a href="#" class="prog-link" style="color:var(--rose);">Discover TAPP →</a>
+          <span class="prog-badge pb-rose">Family</span>
+        </div>
+      </div>
+
+      <!-- MOT Certification -->
+      <div class="prog-card reveal">
+        <div class="prog-card-header">
+          <div class="prog-card-icon pi-gold"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></div>
+          <span class="prog-abbr">MOT® Cert</span>
+        </div>
+        <div class="prog-card-body">
+          <div class="prog-card-title">Certification Program for Coaches</div>
+          <div class="prog-card-desc">A master's-level program that elevates your capacity to serve clients. Learn to integrate the Enneagram, Compassionate Inquiry, and Interpersonal Neurobiology into a powerful, coherent transformation process.</div>
+          <div class="prog-tags">
+            <span class="prog-tag">Coaches</span>
+            <span class="prog-tag">Therapists</span>
+            <span class="prog-tag">Certification</span>
+            <span class="prog-tag">Advanced</span>
+          </div>
+        </div>
+        <div class="prog-card-footer">
+          <a href="#" class="prog-link" style="color:var(--gold);">Apply Now →</a>
+          <span class="prog-badge pb-gold">Professional</span>
+        </div>
+      </div>
+
+      <!-- WAW -->
+      <div class="prog-card reveal">
+        <div class="prog-card-header">
+          <div class="prog-card-icon pi-sage"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><path d="M1 20h22"/></svg></span></div>
+          <span class="prog-abbr">WAW</span>
+        </div>
+        <div class="prog-card-body">
+          <div class="prog-card-title">Women Affirming Women</div>
+          <div class="prog-card-desc">A sacred space for women to see, support, and elevate one another. Where professional women reconnect to their deeper knowing, heal the wounds of comparison, and step boldly into their next chapter.</div>
+          <div class="prog-tags">
+            <span class="prog-tag">Women</span>
+            <span class="prog-tag">Community</span>
+            <span class="prog-tag">Leadership</span>
+            <span class="prog-tag">Healing</span>
+          </div>
+        </div>
+        <div class="prog-card-footer">
+          <a href="#" class="prog-link" style="color:#5A8A6A;">Learn More →</a>
+          <span class="prog-badge pb-sage">Women's Circle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT DR. MARY -->
+<section class="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-photo-area">
+        <div class="about-photo-frame">
+          <div class="about-photo-inner">
+            <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" width="180" height="180" style="opacity:0.1;display:block;margin:auto;">
+              <circle cx="90" cy="90" r="80" fill="none" stroke="#253B30" stroke-width="2"/>
+              <polygon points="90,10 144,134 23,52 157,52 36,134" fill="none" stroke="#253B30" stroke-width="2"/>
+              <circle cx="90" cy="10" r="5" fill="#253B30"/>
+              <circle cx="144" cy="134" r="5" fill="#253B30"/>
+              <circle cx="23" cy="52" r="5" fill="#253B30"/>
+              <circle cx="157" cy="52" r="5" fill="#253B30"/>
+              <circle cx="36" cy="134" r="5" fill="#253B30"/>
+            </svg>
+          </div>
+          <div class="about-name-plate">
+            <div class="anp-name">Dr. Mary Filice</div>
+            <div class="anp-title">PhD, Transformational Educator<br>Enneagram Master Coach · Theologian</div>
+          </div>
+        </div>
+        <div class="about-accent-card">
+          <div class="aac-num">20+</div>
+          <div class="aac-label">Years of research, teaching & coaching</div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+        <div class="section-eyebrow text-rose">Meet Dr. Mary</div>
+        <h2 class="section-title">My Work Is<br>One Long<br><em>Homecoming</em>.</h2>
+
+        <div class="about-highlight" style="margin-top:28px;">
+          <div class="ah-quote">"I want visitors to feel both intellectually engaged and personally seen. Because that is exactly how I try to show up in every room I enter."</div>
+        </div>
+
+        <p class="about-story" style="margin-top: 24px;">
+          For over 20 years, one question has guided all of my research, teaching, and coaching: <em>What does it mean to live in alignment with who you truly are?</em>
+        </p>
+        <p class="about-story">
+          I trained with Russ Hudson and Don Riso at the Enneagram Institute in New York, graduated as a Deep Coaching Professional, and spent years weaving together philosophy, theology, trauma research, and neuroscience — not as academic disciplines, but as living tools for transformation.
+        </p>
+        <p class="about-story">
+          Ten years ago, the Enneagram felt like a homecoming. It pulled together every thread I'd been studying for decades. It's more than a personality tool — it's a mirror and a map. It reveals the ways we get lost. And the ways we can come home.
+        </p>
+
+        <div class="about-credentials">
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <div class="cred-text">Trained with Russ Hudson & Don Riso, Enneagram Institute NYC</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot" style="background:var(--gold);"></div>
+            <div class="cred-text">Deep Coaching Professional Graduate, Deep Coaching Institute</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot" style="background:var(--sage);"></div>
+            <div class="cred-text">Founding Member & Co-Developer, Enneagram Collaborative Global</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot" style="background:var(--rose);"></div>
+            <div class="cred-text">Co-Founder, The Attuned Parent Project (TAPP)</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            <div class="cred-text">Certified in Compassionate Inquiry (Dr. Gabor Maté's Method)</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot" style="background:var(--gold);"></div>
+            <div class="cred-text">PhD Theology; Specialization in Human Development & Philosophy</div>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-primary" style="margin-top: 32px;">My Full Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAPP SECTION -->
+<section class="tapp">
+  <div class="container">
+    <div class="tapp-inner">
+      <div class="tapp-left">
+        <div class="section-eyebrow">The Attuned Parent Project</div>
+        <h2 class="section-title" style="color:var(--cream);">Parenting to<br><em style="color:var(--sage-lt);">Heal</em> the World.</h2>
+        <p class="section-lead">"Connection from Conception" — teaching caregivers to cultivate a developmentally healthy relationship with themselves, so they can provide a safe and loving environment for their children.</p>
+
+        <div class="tapp-pillars">
+          <div class="tapp-pillar">
+            <div class="tp-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+            <div class="tp-title">Self-Awareness</div>
+            <div class="tp-desc">The essential foundation for attuned parenting</div>
+          </div>
+          <div class="tapp-pillar">
+            <div class="tp-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></div>
+            <div class="tp-title">Self-Attunement</div>
+            <div class="tp-desc">Being present to ourselves before we can be present to others</div>
+          </div>
+          <div class="tapp-pillar">
+            <div class="tp-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 8v12M4 16c0 3.87 3.13 7 8 7s8-3.13 8-7"/></svg></span></div>
+            <div class="tp-title">Self-Attachment</div>
+            <div class="tp-desc">Building an inner security that grounds the parent-child bond</div>
+          </div>
+          <div class="tapp-pillar">
+            <div class="tp-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span></div>
+            <div class="tp-title">Self-Authenticity</div>
+            <div class="tp-desc">Living truthfully — because children learn from who we are</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px;">
+          <a href="#" class="btn btn-ghost-light">Learn About TAPP →</a>
+        </div>
+      </div>
+
+      <div class="tapp-right reveal">
+        <div class="tapp-vision-card">
+          <div class="tv-eyebrow">Our Vision</div>
+          <div class="tv-title">When Parents Heal,<br><em>Children Thrive.</em><br>When Children Thrive,<br>the World Shifts.</div>
+          <div class="tv-body">
+            Attuned parents inevitably build healthy lifelong parent-child bonds that reduce — and ultimately help eradicate — the immense suffering in adulthood caused by inadvertent, inadequate, unknowingly poor parenting. TAPP is not about perfect parenting. It's about <em>present</em> parenting.
+          </div>
+          <div class="tv-founders">
+            <div class="tvf-label">TAPP Co-Founders</div>
+            <div class="tvf-names">
+              <strong>Mary Filice, PhD</strong> · <strong>Rosaleigh Neal</strong><br>
+              <strong>Grace Vitale, PhD</strong> · <strong>Suzanne Dion</strong><br>
+              <span style="opacity:0.5;font-size:12px;">Skilled in philosophy, psychology, K-12 education, interpersonal neurobiology, Compassionate Inquiry, and the Enneagram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-eyebrow text-forest">Voices from the Community</div>
+      <h2 class="section-title">What People Say<br>About <em>This Work</em></h2>
+      <p class="section-lead">These words are not marketing — they are the evidence of real transformation, real lives changed, real selves reclaimed.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-quote-mark">"</div>
+        <div class="test-body">Working with Dr. Mary felt like someone finally turned the lights on inside a room I'd been stumbling through for years. The MOT® didn't just help me understand my Enneagram type — it helped me understand myself. I left knowing who I am, why I do what I do, and what I'm actually here to offer the world.</div>
+        <div class="test-footer">
+          <div class="test-avatar" style="background:var(--rose);">SW</div>
+          <div>
+            <div class="test-name">Sarah W.</div>
+            <div class="test-role">Life Coach, MOT® Graduate</div>
+          </div>
+          <div class="test-stars">
+            <svg viewBox="0 0 90 18" width="90" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(0,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(18,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(36,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(54,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(72,0)"/>
+            </svg>
+          </div>
+        <div class="test-quote-mark">"</div>
+        <div class="test-body">I've done years of therapy, spiritual direction, and coaching. Nothing has ever integrated all the dimensions of my being the way Dr. Mary's work does. She holds psychological depth, spiritual wisdom, and genuine human warmth in the same room — effortlessly. I feel like I've come home to myself.</div>
+        <div class="test-footer">
+          <div class="test-avatar" style="background:var(--gold);">TM</div>
+          <div>
+            <div class="test-name">Thomas M.</div>
+            <div class="test-role">Executive Coach, ECG Member</div>
+          </div>
+          <div class="test-stars" style="color:var(--gold-lt);">
+            <svg viewBox="0 0 90 18" width="90" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(0,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(18,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(36,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(54,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(72,0)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card reveal">
+        <div class="test-quote-mark">"</div>
+        <div class="test-body">TAPP changed the way I parent — and the way I see myself as a mother. Understanding my own patterns through the Enneagram, and then seeing how those patterns were affecting my children, was both humbling and incredibly freeing. My family is calmer, more connected, more real.</div>
+        <div class="test-footer">
+          <div class="test-avatar" style="background:var(--sage);">LC</div>
+          <div>
+            <div class="test-name">Laura C.</div>
+            <div class="test-role">Mother of Three, TAPP Participant</div>
+          </div>
+          <div class="test-stars">
+            <svg viewBox="0 0 90 18" width="90" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(0,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(18,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(36,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(54,0)"/>
+              <path d="M9 1l2.12 4.3 4.74.69-3.43 3.34.81 4.72L9 11.77 5.76 14.05l.81-4.72L3.14 6l4.74-.69z" transform="translate(72,0)"/>
+            </svg>
+          </div>
+
+<!-- NEWSLETTER / CONTACT -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="nl-left">
+        <div class="nl-badge">
+          <span class="ic"><svg viewBox="0 0 24 24" width="13" height="13" style="stroke:var(--forest);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> Weekly Insights
+        </div>
+        <h2 class="section-title">Stay Connected<br>to the <em>Work</em>.</h2>
+        <p class="section-lead" style="max-width:460px;">
+          Reflections, insights, and invitations from the intersection of psychology, spirituality, and the Enneagram — delivered with warmth, depth, and honesty.
+        </p>
+        <div class="nl-promises">
+          <div class="nl-promise">
+            <div class="nlp-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+            <div>
+              <div class="nlp-title">Weekly Enneagram & Coaching Reflections</div>
+              <div class="nlp-desc">Thoughts from 20+ years of research, teaching, and personal practice — written to be felt, not just read.</div>
+            </div>
+          </div>
+          <div class="nl-promise">
+            <div class="nlp-icon"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></div>
+            <div>
+              <div class="nlp-title">Community News & Event Access</div>
+              <div class="nlp-desc">First access to MOT® openings, ECG events, TAPP programs, and Dr. Mary's live offerings.</div>
+            </div>
+          </div>
+          <div class="nl-promise">
+            <div class="nlp-icon"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span></div>
+            <div>
+              <div class="nlp-title">Resources for Your Transformation</div>
+              <div class="nlp-desc">Curated tools, podcast episodes, and practices to support your ongoing journey home.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nl-right reveal">
+        <div class="nl-box">
+          <div class="nl-box-title">Join Dr. Mary's Community</div>
+          <div class="nl-box-desc">Free weekly insights from the intersection of psychology, spirituality, and the Enneagram.</div>
+          <div class="nl-form">
+            <input type="text" class="nl-input" placeholder="Your first name">
+            <input type="email" class="nl-input" placeholder="Your email address">
+            <select class="nl-input" style="cursor:pointer; color:var(--ink);">
+              <option value="" style="color:#7A6E63;">I am a...</option>
+              <option>Coach or Therapist</option>
+              <option>Parent or Caregiver</option>
+              <option>Spiritual Director</option>
+              <option>Enneagram Practitioner</option>
+              <option>Curious Learner</option>
+              <option>Leader or Educator</option>
+            </select>
+            <a href="#" class="btn btn-primary" style="text-align:center; justify-content:center; padding:13px 20px; font-size:14px; letter-spacing:0.05em;">Subscribe — It's Free →</a>
+          </div>
+          <div class="nl-privacy">No spam, ever. Unsubscribe with one click. Your privacy is sacred.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">Dr. <span>Mary</span> Filice</div>
+        <div class="footer-tagline">
+          "To live your Truth is to remember who you are, why you're here, and to walk in alignment with that knowing."
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/drmaryllc" class="social-btn">f</a>
+          <a href="https://www.instagram.com/dr.mary.phd/" class="social-btn">ig</a>
+          <a href="https://www.linkedin.com/in/mary-filice-phd-9a49966/" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">The Work</div>
+        <ul class="footer-links">
+          <li><a href="#">Method of Transformation®</a></li>
+          <li><a href="#">MOT® Certification</a></li>
+          <li><a href="#">Small Group Program</a></li>
+          <li><a href="#">The Unwritten Chapter</a></li>
+          <li><a href="#">Book a Clarity Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Community</div>
+        <ul class="footer-links">
+          <li><a href="#">Enneagram Collaborative Global</a></li>
+          <li><a href="#">The Attuned Parent Project</a></li>
+          <li><a href="#">Women Affirming Women</a></li>
+          <li><a href="#">SME Groups</a></li>
+          <li><a href="#">Feedback Circles</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Learn & Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">About Dr. Mary</a></li>
+          <li><a href="#">Podcasts</a></li>
+          <li><a href="#">Blog & Reflections</a></li>
+          <li><a href="#">Free Resources</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Dr. Mary LLC · Houston, TX & Serving the World</span>
+      <span class="footer-made">Uniting wisdom and science to help people live their Truth.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for reveal animations
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      // Stagger siblings
+      const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+      const idx = siblings.indexOf(entry.target);
+      setTimeout(() => {
+        entry.target.classList.add('in-view');
+      }, Math.min(idx * 80, 320));
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
